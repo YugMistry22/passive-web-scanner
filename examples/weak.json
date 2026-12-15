@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "requested_url": "http://127.0.0.1:8000/weak",
+  "started_at": "Local demonstration (synthetic data)",
+  "completed": true,
+  "error": null,
+  "summary": {
+    "PASS": 0,
+    "REVIEW": 8,
+    "INFO": 0,
+    "SKIP": 1
+  },
+  "responses": [
+    {
+      "url": "http://127.0.0.1:8000/weak",
+      "status": 200,
+      "tls_version": null,
+      "certificate_verified": false,
+      "headers": [
+        [
+          "Content-Type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "Set-Cookie",
+          "[redacted]"
+        ]
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "check": "Transport",
+      "status": "REVIEW",
+      "location": "http://127.0.0.1:8000/weak",
+      "evidence": "Last inspected response was received over unencrypted HTTP.",
+      "recommendation": "Serve production pages over HTTPS; a local HTTP demonstration is expected to trigger this item."
+    },
+    {
+      "check": "HSTS",
+      "status": "SKIP",
+      "location": "http://127.0.0.1:8000/weak",
+      "evidence": "HSTS is evaluated only on HTTPS responses.",
+      "recommendation": "On an HTTPS production site, configure a positive max-age after checking deployment needs."
+    },
+    {
+      "check": "MIME sniffing control",
+      "status": "REVIEW",
+      "location": "http://127.0.0.1:8000/weak",
+      "evidence": "A valid nosniff header was not observed.",
+      "recommendation": "Send X-Content-Type-Options: nosniff together with accurate Content-Type headers."
+    },
+    {
+      "check": "Content Security Policy",
+      "status": "REVIEW",
+      "location": "http://127.0.0.1:8000/weak",
+      "evidence": "No enforced CSP header observed.",
+      "recommendation": "Create a policy suited to the application. Header presence does not validate policy strength; meta CSP is not inspected."
+    },
+    {
+      "check": "Framing control",
+      "status": "REVIEW",
+      "location": "http://127.0.0.1:8000/weak",
+      "evidence": "No recognized framing restriction was observed.",
+      "recommendation": "Review CSP frame-ancestors or X-Frame-Options against legitimate embedding requirements."
+    },
+    {
+      "check": "Referrer policy",
+      "status": "REVIEW",
+      "location": "http://127.0.0.1:8000/weak",
+      "evidence": "No recognized explicit policy was observed; browser defaults may apply.",
+      "recommendation": "Choose an appropriate explicit policy. Prefer stricter policies when URLs contain sensitive information."
+    },
+    {
+      "check": "Cookie Secure",
+      "status": "REVIEW",
+      "location": "http://127.0.0.1:8000/weak",
+      "evidence": "demo_session: Secure=missing.",
+      "recommendation": "Use Secure for cookies that must only travel over HTTPS."
+    },
+    {
+      "check": "Cookie HttpOnly",
+      "status": "REVIEW",
+      "location": "http://127.0.0.1:8000/weak",
+      "evidence": "demo_session: HttpOnly=missing.",
+      "recommendation": "Use HttpOnly for session/sensitive cookies. Some UI cookies intentionally require JavaScript."
+    },
+    {
+      "check": "Cookie SameSite",
+      "status": "REVIEW",
+      "location": "http://127.0.0.1:8000/weak",
+      "evidence": "demo_session: SameSite=not explicitly set.",
+      "recommendation": "Choose an explicit SameSite policy for the application's cross-site requirements."
+    }
+  ],
+  "limitations": [
+    "Only the requested page and permitted redirects are inspected.",
+    "No browser execution, crawling, authentication or exploit testing.",
+    "PASS means a specific check passed, not that the website is secure.",
+    "REVIEW items require application context; they are not confirmed vulnerabilities."
+  ]
+}

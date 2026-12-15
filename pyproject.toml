@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "passive-web-scanner"
+version = "0.1.0"
+description = "A response-only web security scanner with explainable findings and local training fixtures"
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+passive-web-scanner = "passive_web_scanner.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["passive_web_scanner*"]

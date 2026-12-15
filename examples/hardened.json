@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "requested_url": "http://127.0.0.1:8000/hardened",
+  "started_at": "Local demonstration (synthetic data)",
+  "completed": true,
+  "error": null,
+  "summary": {
+    "PASS": 7,
+    "REVIEW": 1,
+    "INFO": 0,
+    "SKIP": 1
+  },
+  "responses": [
+    {
+      "url": "http://127.0.0.1:8000/hardened",
+      "status": 200,
+      "tls_version": null,
+      "certificate_verified": false,
+      "headers": [
+        [
+          "Content-Type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "Content-Security-Policy",
+          "default-src 'none'; frame-ancestors 'none'; base-uri 'none'"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Referrer-Policy",
+          "no-referrer"
+        ],
+        [
+          "Set-Cookie",
+          "[redacted]"
+        ]
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "check": "Transport",
+      "status": "REVIEW",
+      "location": "http://127.0.0.1:8000/hardened",
+      "evidence": "Last inspected response was received over unencrypted HTTP.",
+      "recommendation": "Serve production pages over HTTPS; a local HTTP demonstration is expected to trigger this item."
+    },
+    {
+      "check": "HSTS",
+      "status": "SKIP",
+      "location": "http://127.0.0.1:8000/hardened",
+      "evidence": "HSTS is evaluated only on HTTPS responses.",
+      "recommendation": "On an HTTPS production site, configure a positive max-age after checking deployment needs."
+    },
+    {
+      "check": "MIME sniffing control",
+      "status": "PASS",
+      "location": "http://127.0.0.1:8000/hardened",
+      "evidence": "X-Content-Type-Options is nosniff.",
+      "recommendation": "Send X-Content-Type-Options: nosniff together with accurate Content-Type headers."
+    },
+    {
+      "check": "Content Security Policy",
+      "status": "PASS",
+      "location": "http://127.0.0.1:8000/hardened",
+      "evidence": "Enforced header present: default-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+      "recommendation": "Create a policy suited to the application. Header presence does not validate policy strength; meta CSP is not inspected."
+    },
+    {
+      "check": "Framing control",
+      "status": "PASS",
+      "location": "http://127.0.0.1:8000/hardened",
+      "evidence": "A framing restriction was observed.",
+      "recommendation": "Review CSP frame-ancestors or X-Frame-Options against legitimate embedding requirements."
+    },
+    {
+      "check": "Referrer policy",
+      "status": "PASS",
+      "location": "http://127.0.0.1:8000/hardened",
+      "evidence": "Last recognized policy: no-referrer.",
+      "recommendation": "Choose an appropriate explicit policy. Prefer stricter policies when URLs contain sensitive information."
+    },
+    {
+      "check": "Cookie Secure",
+      "status": "PASS",
+      "location": "http://127.0.0.1:8000/hardened",
+      "evidence": "demo_session: Secure=present.",
+      "recommendation": "Use Secure for cookies that must only travel over HTTPS."
+    },
+    {
+      "check": "Cookie HttpOnly",
+      "status": "PASS",
+      "location": "http://127.0.0.1:8000/hardened",
+      "evidence": "demo_session: HttpOnly=present.",
+      "recommendation": "Use HttpOnly for session/sensitive cookies. Some UI cookies intentionally require JavaScript."
+    },
+    {
+      "check": "Cookie SameSite",
+      "status": "PASS",
+      "location": "http://127.0.0.1:8000/hardened",
+      "evidence": "demo_session: SameSite=strict.",
+      "recommendation": "Choose an explicit SameSite policy for the application's cross-site requirements."
+    }
+  ],
+  "limitations": [
+    "Only the requested page and permitted redirects are inspected.",
+    "No browser execution, crawling, authentication or exploit testing.",
+    "PASS means a specific check passed, not that the website is secure.",
+    "REVIEW items require application context; they are not confirmed vulnerabilities."
+  ]
+}
